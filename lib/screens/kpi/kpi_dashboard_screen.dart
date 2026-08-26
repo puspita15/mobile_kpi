@@ -509,11 +509,16 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
   late String _historyPeriod;
   Map<String, dynamic>? _teamEvaluation;
 
+  bool get _showsAssessmentTab => widget.indicator['title'] == 'Kerja Sama Tim';
+
   @override
   void initState() {
     super.initState();
     _historyPeriod = _historyPeriods.first;
-    _tabController = TabController(length: 3, vsync: this);
+    _tabController = TabController(
+      length: _showsAssessmentTab ? 3 : 2,
+      vsync: this,
+    );
     _loadTeamEvaluation();
   }
 
@@ -646,7 +651,7 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
                   controller: _tabController,
                   children: [
                     _buildOverviewTab(),
-                    _buildAssessmentTab(),
+                    if (_showsAssessmentTab) _buildAssessmentTab(),
                     _buildHistoryTab(),
                   ],
                 ),
@@ -784,10 +789,11 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
         indicatorColor: AppColors.primaryDark,
         indicatorWeight: 2,
         dividerColor: AppColors.border,
-        tabs: const [
-          Tab(child: FittedBox(child: Text('Ringkasan'))),
-          Tab(child: FittedBox(child: Text('Penilaian'))),
-          Tab(child: FittedBox(child: Text('Riwayat'))),
+        tabs: [
+          const Tab(child: FittedBox(child: Text('Ringkasan'))),
+          if (_showsAssessmentTab)
+            const Tab(child: FittedBox(child: Text('Penilaian'))),
+          const Tab(child: FittedBox(child: Text('Riwayat'))),
         ],
       ),
     );
