@@ -2,8 +2,26 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../theme/app_theme.dart';
+
+// Helper function untuk Google Fonts Plus Jakarta Sans
+TextStyle plusJakartaSans({
+  double? fontSize,
+  FontWeight? fontWeight,
+  Color? color,
+  double? height,
+  double? letterSpacing,
+}) {
+  return GoogleFonts.plusJakartaSans(
+    fontSize: fontSize,
+    fontWeight: fontWeight,
+    color: color,
+    height: height,
+    letterSpacing: letterSpacing,
+  );
+}
 
 class KpiDashboardScreen extends StatelessWidget {
   const KpiDashboardScreen({super.key});
@@ -89,7 +107,7 @@ class KpiDashboardScreen extends StatelessWidget {
                       Expanded(
                         child: Text(
                           'KPI Saya',
-                          style: AppTextStyles.heading.copyWith(fontSize: 20),
+                          style: plusJakartaSans(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.textDark),
                         ),
                       ),
                     ],
@@ -98,9 +116,11 @@ class KpiDashboardScreen extends StatelessWidget {
                 TabBar(
                   labelColor: AppColors.primaryDark,
                   unselectedLabelColor: AppColors.textGray,
-                  labelStyle: AppTextStyles.label.copyWith(fontSize: 11),
-                  unselectedLabelStyle: AppTextStyles.caption.copyWith(
+                  labelStyle: plusJakartaSans(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.primaryDark),
+                  unselectedLabelStyle: plusJakartaSans(
                     fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.textGray,
                   ),
                   labelPadding: EdgeInsets.zero,
                   indicatorColor: AppColors.primaryDark,
@@ -147,7 +167,7 @@ class KpiDashboardScreen extends StatelessWidget {
       children: [
         Text(
           'Indikator KPI',
-          style: AppTextStyles.label.copyWith(fontSize: 15),
+          style: plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textDark),
         ),
         const SizedBox(height: 10),
         ..._indicators.map(
@@ -170,20 +190,21 @@ class KpiDashboardScreen extends StatelessWidget {
         children: [
           Text(
             'Skor KPI Keseluruhan',
-            style: AppTextStyles.label.copyWith(fontSize: 15),
+            style: plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textDark),
           ),
           const SizedBox(height: 8),
           Text(
             'Data belum tersedia',
-            style: AppTextStyles.heading.copyWith(
+            style: plusJakartaSans(
               fontSize: 28,
+              fontWeight: FontWeight.bold,
               color: AppColors.textGray,
             ),
           ),
           const SizedBox(height: 8),
-          Text('Status: Data belum tersedia', style: AppTextStyles.bodyGray),
+          Text('Status: Data belum tersedia', style: plusJakartaSans(fontSize: 14, color: AppColors.textGray)),
           const SizedBox(height: 4),
-          Text('Periode: Data belum tersedia', style: AppTextStyles.bodyGray),
+          Text('Periode: Data belum tersedia', style: plusJakartaSans(fontSize: 14, color: AppColors.textGray)),
         ],
       ),
     );
@@ -210,7 +231,7 @@ class KpiDashboardScreen extends StatelessWidget {
         children: [
           Text(
             'Ringkasan KPI',
-            style: AppTextStyles.label.copyWith(fontSize: 15),
+            style: plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textDark),
           ),
           const SizedBox(height: 12),
           Row(
@@ -226,11 +247,11 @@ class KpiDashboardScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Text('Performa KPI', style: AppTextStyles.label),
+          Text('Performa KPI', style: plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textDark)),
           const SizedBox(height: 4),
           Text(
             'Status mengikuti pencapaian tiap indikator KPI.',
-            style: AppTextStyles.bodyGray,
+            style: plusJakartaSans(fontSize: 14, color: AppColors.textGray),
           ),
         ],
       ),
@@ -241,11 +262,11 @@ class KpiDashboardScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: AppTextStyles.caption),
+        Text(label, style: plusJakartaSans(fontSize: 11, color: AppColors.textGray)),
         const SizedBox(height: 4),
         Text(
           value,
-          style: AppTextStyles.label.copyWith(fontSize: 12),
+          style: plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textDark),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
@@ -307,19 +328,17 @@ class KpiDashboardScreen extends StatelessWidget {
                         title,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.body.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textDark),
                       ),
                       const SizedBox(height: 3),
                       Text(
                         'Bobot ${indicator['weight']}',
-                        style: AppTextStyles.caption,
+                        style: plusJakartaSans(fontSize: 11, color: AppColors.textGray),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         'Status: $status',
-                        style: AppTextStyles.caption.copyWith(color: color),
+                        style: plusJakartaSans(fontSize: 11, fontWeight: FontWeight.w600, color: color),
                       ),
                     ],
                   ),
@@ -327,9 +346,10 @@ class KpiDashboardScreen extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   '$score',
-                  style: AppTextStyles.label.copyWith(
-                    color: color,
+                  style: plusJakartaSans(
                     fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: color,
                   ),
                 ),
                 const SizedBox(width: 6),
@@ -361,53 +381,68 @@ class _OverallKpiHistoryTab extends StatefulWidget {
 }
 
 class _OverallKpiHistoryTabState extends State<_OverallKpiHistoryTab> {
-  String _period = 'Bulanan';
+  late int _selectedYear;
+  int? _selectedMonth; // null berarti "Semua" bulan
+
+  // List bulan dalam bahasa Indonesia
+  static const List<String> _monthNames = [
+    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedYear = DateTime.now().year;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final year = DateTime.now().year;
-    final isMonthly = _period == 'Bulanan';
+    final isAllMonths = _selectedMonth == null;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
-        Text('Riwayat KPI', style: AppTextStyles.label.copyWith(fontSize: 15)),
+        Text('Riwayat KPI', style: plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textDark)),
         const SizedBox(height: 5),
         Text(
           'Riwayat seluruh penilaian KPI karyawan berdasarkan periode.',
-          style: AppTextStyles.bodyGray,
+          style: plusJakartaSans(fontSize: 14, color: AppColors.textGray),
         ),
         const SizedBox(height: 12),
-        _buildYearSelector(year),
-        const SizedBox(height: 12),
-        _buildPeriodFilter(),
+        _buildPeriodSelector(),
         const SizedBox(height: 16),
-        _buildEmptyState(year, isMonthly),
+        _buildEmptyState(isAllMonths),
       ],
     );
   }
 
-  Widget _buildYearSelector(int year) {
-    return Align(
-      alignment: Alignment.centerLeft,
+  Widget _buildPeriodSelector() {
+    final displayText = _selectedMonth == null
+        ? 'Tahun $_selectedYear'
+        : '${_monthNames[_selectedMonth! - 1]} $_selectedYear';
+
+    return GestureDetector(
+      onTap: _showPeriodPicker,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
           color: AppColors.primaryLight.withOpacity(0.12),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: AppColors.primaryLight.withOpacity(0.35)),
         ),
         child: Row(
-          mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              'Tahun $year',
-              style: AppTextStyles.label.copyWith(color: AppColors.primaryDark),
+            Expanded(
+              child: Text(
+                displayText,
+                style: plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.primaryDark),
+              ),
             ),
-            const SizedBox(width: 6),
-            const Icon(
-              Icons.calendar_today_rounded,
-              size: 15,
+            const SizedBox(width: 8),
+            Icon(
+              Icons.expand_more_rounded,
+              size: 20,
               color: AppColors.primaryDark,
             ),
           ],
@@ -416,42 +451,27 @@ class _OverallKpiHistoryTabState extends State<_OverallKpiHistoryTab> {
     );
   }
 
-  Widget _buildPeriodFilter() {
-    return Row(
-      children: ['Bulanan', 'Tahunan'].map((period) {
-        final isSelected = period == _period;
-        return Expanded(
-          child: Padding(
-            padding: EdgeInsets.only(right: period == 'Bulanan' ? 6 : 0),
-            child: ChoiceChip(
-              label: Text(period),
-              selected: isSelected,
-              onSelected: (_) => setState(() => _period = period),
-              labelStyle: AppTextStyles.caption.copyWith(
-                color: isSelected ? AppColors.primaryDark : AppColors.textGray,
-                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-              ),
-              backgroundColor: Colors.white.withOpacity(0.72),
-              selectedColor: AppColors.primaryLight.withOpacity(0.16),
-              side: BorderSide(
-                color: isSelected ? AppColors.primaryDark : AppColors.border,
-              ),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(18),
-              ),
-              showCheckmark: false,
-              padding: const EdgeInsets.symmetric(vertical: 3),
-            ),
-          ),
-        );
-      }).toList(),
+  void _showPeriodPicker() {
+    showDialog(
+      context: context,
+      builder: (context) => _PeriodPickerDialog(
+        selectedYear: _selectedYear,
+        selectedMonth: _selectedMonth,
+        onPeriodSelected: (year, month) {
+          setState(() {
+            _selectedYear = year;
+            _selectedMonth = month;
+          });
+          Navigator.pop(context);
+        },
+      ),
     );
   }
 
-  Widget _buildEmptyState(int year, bool isMonthly) {
-    final detail = isMonthly
-        ? 'Belum terdapat data riwayat KPI bulanan untuk tahun $year.'
-        : 'Belum terdapat data riwayat KPI tahunan.';
+  Widget _buildEmptyState(bool isAllMonths) {
+    final detail = isAllMonths
+        ? 'Belum terdapat data riwayat KPI tahunan untuk tahun $_selectedYear.'
+        : 'Belum terdapat data riwayat KPI bulan ${_monthNames[_selectedMonth! - 1]} tahun $_selectedYear.';
 
     return Container(
       width: double.infinity,
@@ -478,17 +498,201 @@ class _OverallKpiHistoryTabState extends State<_OverallKpiHistoryTab> {
           const SizedBox(height: 10),
           Text(
             'Riwayat KPI belum tersedia',
-            style: AppTextStyles.label.copyWith(fontSize: 14),
+            style: plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textDark),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 6),
           Text(
             detail,
-            style: AppTextStyles.body.copyWith(color: AppColors.textGray),
+            style: plusJakartaSans(fontSize: 14, color: AppColors.textGray),
             textAlign: TextAlign.center,
           ),
         ],
       ),
+    );
+  }
+}
+
+class _PeriodPickerDialog extends StatefulWidget {
+  final int selectedYear;
+  final int? selectedMonth;
+  final Function(int year, int? month) onPeriodSelected;
+
+  const _PeriodPickerDialog({
+    required this.selectedYear,
+    required this.selectedMonth,
+    required this.onPeriodSelected,
+  });
+
+  @override
+  State<_PeriodPickerDialog> createState() => _PeriodPickerDialogState();
+}
+
+class _PeriodPickerDialogState extends State<_PeriodPickerDialog> {
+  late int _tempYear;
+  late int? _tempMonth;
+
+  static const List<String> _monthNames = [
+    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+  ];
+
+  static const List<int> _availableYears = [2024, 2025, 2026, 2027];
+
+  @override
+  void initState() {
+    super.initState();
+    _tempYear = widget.selectedYear;
+    _tempMonth = widget.selectedMonth;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: SingleChildScrollView(
+        child: Container(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Pilih Periode',
+                style: plusJakartaSans(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textDark),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'Pilih Tahun',
+                style: plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textDark),
+              ),
+              const SizedBox(height: 10),
+              _buildYearSelector(),
+              const SizedBox(height: 20),
+              Text(
+                'Pilih Bulan',
+                style: plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textDark),
+              ),
+              const SizedBox(height: 10),
+              _buildMonthGrid(),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: Text('Batal', style: plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.primaryDark)),
+                  ),
+                  const SizedBox(width: 8),
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primaryDark,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    ),
+                    onPressed: () {
+                      widget.onPeriodSelected(_tempYear, _tempMonth);
+                    },
+                    child: Text('Pilih', style: plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.white)),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildYearSelector() {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: _availableYears.map((year) {
+          final isSelected = year == _tempYear;
+          return Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: ChoiceChip(
+              label: Text('$year'),
+              selected: isSelected,
+              onSelected: (_) => setState(() => _tempYear = year),
+              labelStyle: plusJakartaSans(
+                fontSize: 12,
+                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                color: isSelected ? Colors.white : AppColors.textDark,
+              ),
+              backgroundColor: Colors.white.withOpacity(0.8),
+              selectedColor: AppColors.primaryDark,
+              side: BorderSide(
+                color: isSelected ? AppColors.primaryDark : AppColors.border,
+              ),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              showCheckmark: false,
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+
+  Widget _buildMonthGrid() {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: ChoiceChip(
+            label: Text('Semua'),
+            selected: _tempMonth == null,
+            onSelected: (_) => setState(() => _tempMonth = null),
+            labelStyle: plusJakartaSans(
+              fontSize: 12,
+              fontWeight: _tempMonth == null ? FontWeight.w700 : FontWeight.w500,
+              color: _tempMonth == null ? Colors.white : AppColors.textDark,
+            ),
+            backgroundColor: Colors.white.withOpacity(0.8),
+            selectedColor: AppColors.primaryDark,
+            side: BorderSide(
+              color: _tempMonth == null ? AppColors.primaryDark : AppColors.border,
+            ),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            showCheckmark: false,
+          ),
+        ),
+        GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 4,
+            mainAxisSpacing: 8,
+            crossAxisSpacing: 8,
+            childAspectRatio: 1.2,
+          ),
+          itemCount: _monthNames.length,
+          itemBuilder: (context, index) {
+            final monthNumber = index + 1;
+            final isSelected = monthNumber == _tempMonth;
+            return ChoiceChip(
+              label: Text(
+                _monthNames[index].substring(0, 3),
+                style: plusJakartaSans(
+                  fontSize: 11,
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                  color: isSelected ? Colors.white : AppColors.textDark,
+                ),
+              ),
+              selected: isSelected,
+              onSelected: (_) => setState(() => _tempMonth = monthNumber),
+              backgroundColor: Colors.white.withOpacity(0.8),
+              selectedColor: AppColors.primaryDark,
+              side: BorderSide(
+                color: isSelected ? AppColors.primaryDark : AppColors.border,
+              ),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              showCheckmark: false,
+              padding: EdgeInsets.zero,
+            );
+          },
+        ),
+      ],
     );
   }
 }
@@ -679,7 +883,7 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
           const SizedBox(width: 8),
           Text(
             'Detail KPI',
-            style: AppTextStyles.heading.copyWith(fontSize: 20),
+            style: plusJakartaSans(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.textDark),
           ),
         ],
       ),
@@ -733,12 +937,12 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
               children: [
                 Text(
                   indicator['title'] as String,
-                  style: AppTextStyles.label.copyWith(fontSize: 15),
+                  style: plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textDark),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'Bobot ${indicator['weight']}',
-                  style: AppTextStyles.caption,
+                  style: plusJakartaSans(fontSize: 11, color: AppColors.textGray),
                 ),
               ],
             ),
@@ -749,10 +953,7 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
             children: [
               Text(
                 '$score',
-                style: AppTextStyles.heading.copyWith(
-                  fontSize: 31,
-                  color: color,
-                ),
+                style: plusJakartaSans(fontSize: 31, fontWeight: FontWeight.bold, color: color),
               ),
               const SizedBox(height: 4),
               Container(
@@ -763,10 +964,7 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
                 ),
                 child: Text(
                   status,
-                  style: AppTextStyles.caption.copyWith(
-                    color: AppColors.success,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: plusJakartaSans(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.success),
                 ),
               ),
             ],
@@ -783,8 +981,8 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
         controller: _tabController,
         labelColor: AppColors.primaryDark,
         unselectedLabelColor: AppColors.textGray,
-        labelStyle: AppTextStyles.label.copyWith(fontSize: 11),
-        unselectedLabelStyle: AppTextStyles.label.copyWith(fontSize: 11),
+        labelStyle: plusJakartaSans(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.primaryDark),
+        unselectedLabelStyle: plusJakartaSans(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.primaryDark),
         labelPadding: EdgeInsets.zero,
         indicatorColor: AppColors.primaryDark,
         indicatorWeight: 2,
@@ -820,7 +1018,7 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
           child: Text(
             indicator['description'] as String? ??
                 'Deskripsi KPI belum tersedia pada data indikator.',
-            style: AppTextStyles.body.copyWith(color: AppColors.textGray),
+            style: plusJakartaSans(fontSize: 14, color: AppColors.textGray),
           ),
         ),
         const SizedBox(height: 12),
@@ -857,7 +1055,7 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
         children: [
           Text(
             'Capaian KPI',
-            style: AppTextStyles.label.copyWith(fontSize: 15),
+            style: plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textDark),
           ),
           const SizedBox(height: 16),
           LayoutBuilder(
@@ -888,12 +1086,9 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
                           children: [
                             Text(
                               '$score',
-                              style: AppTextStyles.heading.copyWith(
-                                fontSize: 30,
-                                color: AppColors.success,
-                              ),
+                              style: plusJakartaSans(fontSize: 30, fontWeight: FontWeight.bold, color: AppColors.success),
                             ),
-                            Text('/100', style: AppTextStyles.caption),
+                            Text('/100', style: plusJakartaSans(fontSize: 11, color: AppColors.textGray)),
                           ],
                         ),
                       ],
@@ -960,12 +1155,12 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
                               ? 'Capaian memenuhi target.'
                               : 'Capaian belum mencapai target.')
                         : 'Target KPI belum tersedia pada data indikator.',
-                    style: AppTextStyles.body.copyWith(
+                    style: plusJakartaSans(
                       fontSize: 12,
+                      fontWeight: FontWeight.w600,
                       color: hasTarget && isOnTarget
                           ? AppColors.success
                           : AppColors.primaryDark,
-                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
@@ -984,16 +1179,13 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
         children: [
           Text(
             label,
-            style: AppTextStyles.caption,
+            style: plusJakartaSans(fontSize: 11, color: AppColors.textGray),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 4),
           Text(
             value,
-            style: AppTextStyles.label.copyWith(
-              color: valueColor,
-              fontSize: 12,
-            ),
+            style: plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w600, color: valueColor),
             textAlign: TextAlign.center,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
@@ -1018,7 +1210,7 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
             children: [
               FaIcon(icon, size: 14, color: AppColors.primaryDark),
               const SizedBox(width: 8),
-              Text(title, style: AppTextStyles.label.copyWith(fontSize: 14)),
+              Text(title, style: plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textDark)),
             ],
           ),
           const SizedBox(height: 10),
@@ -1047,9 +1239,10 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
             ),
             child: Text(
               formula ?? 'Formula KPI belum tersedia pada data indikator.',
-              style: AppTextStyles.body.copyWith(
-                color: AppColors.primaryDark,
+              style: plusJakartaSans(
+                fontSize: 14,
                 fontWeight: FontWeight.w600,
+                color: AppColors.primaryDark,
               ),
             ),
           ),
@@ -1065,7 +1258,7 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
                     Expanded(
                       child: Text(
                         '${entry.key}: ${entry.value}',
-                        style: AppTextStyles.body,
+                        style: plusJakartaSans(fontSize: 14, color: AppColors.textDark),
                       ),
                     ),
                   ],
@@ -1075,7 +1268,7 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
           else
             Text(
               'Rincian perhitungan belum tersedia pada data indikator.',
-              style: AppTextStyles.caption.copyWith(fontSize: 12),
+              style: plusJakartaSans(fontSize: 11, color: AppColors.textGray),
             ),
         ],
       ),
@@ -1101,20 +1294,23 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
         _buildTeamAssessmentComponentsCard(aspects, scores),
-        const SizedBox(height: 12),
+        const SizedBox(height: 16),
         if (hasEvaluation) ...[
           _buildTeamEvaluationNoteCard(),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: AppDecorations.card,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Periode Penilaian', style: AppTextStyles.label),
+                Text('Periode Penilaian', style: plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textDark)),
+                const SizedBox(height: 8),
                 Text(
                   '${_teamEvaluation!['year']}',
-                  style: AppTextStyles.label.copyWith(
+                  style: plusJakartaSans(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
                     color: AppColors.primaryDark,
                   ),
                 ),
@@ -1122,27 +1318,49 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
             ),
           ),
         ] else
-          Text(
-            'Belum ada evaluasi Kerja Sama Tim yang tersimpan.',
-            style: AppTextStyles.bodyGray,
-          ),
-        const SizedBox(height: 12),
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: AppDecorations.card,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('Total Penilaian', style: AppTextStyles.label),
-              Text(
-                hasEvaluation
-                    ? '${_teamEvaluation!['final_score']}/4'
-                    : 'Data belum tersedia',
-                style: AppTextStyles.heading.copyWith(
-                  fontSize: 20,
-                  color: indicator['color'] as Color,
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+            decoration: BoxDecoration(
+              color: AppColors.primaryLight.withOpacity(0.08),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: AppColors.primaryLight.withOpacity(0.3)),
+            ),
+            child: Column(
+              children: [
+                Icon(
+                  Icons.info_rounded,
+                  size: 24,
+                  color: AppColors.primaryDark,
                 ),
-              ),
+                const SizedBox(height: 8),
+                Text(
+                  'Belum ada evaluasi Kerja Sama Tim yang tersimpan.',
+                  style: plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.primaryDark),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: AppDecorations.card,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Total Penilaian', style: plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textDark)),
+              const SizedBox(height: 12),
+              if (hasEvaluation)
+                Text(
+                  '${_teamEvaluation!['final_score']}/4',
+                  style: plusJakartaSans(fontSize: 28, fontWeight: FontWeight.bold, color: indicator['color'] as Color),
+                )
+              else
+                Text(
+                  'Data belum tersedia',
+                  style: plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.textGray),
+                ),
             ],
           ),
         ),
@@ -1155,36 +1373,68 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
     List<int>? scores,
   ) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       decoration: AppDecorations.card,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             'Penilaian Komponen',
-            style: AppTextStyles.label.copyWith(fontSize: 15),
+            style: plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textDark),
           ),
-          const SizedBox(height: 12),
-          ...aspects.asMap().entries.map(
-            (entry) => Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Row(
+          const SizedBox(height: 14),
+          ...aspects.asMap().entries.map((entry) {
+            final index = entry.key;
+            final componentName = entry.value;
+            final score = scores != null ? scores[index] : null;
+            final scoreText = score != null ? '$score/4' : 'Data belum tersedia';
+            
+            return Padding(
+              padding: EdgeInsets.only(bottom: index < aspects.length - 1 ? 12 : 0),
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(child: Text(entry.value, style: AppTextStyles.body)),
-                  const SizedBox(width: 12),
-                  Text(
-                    scores == null
-                        ? 'Data belum tersedia'
-                        : '${scores[entry.key]}/4',
-                    style: AppTextStyles.label.copyWith(
-                      color: AppColors.primaryDark,
-                    ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 3,
+                        child: Text(
+                          componentName,
+                          style: plusJakartaSans(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.textDark,
+                            height: 1.4,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        flex: 2,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: AppColors.primaryLight.withOpacity(0.12),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            scoreText,
+                            style: plusJakartaSans(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.primaryDark,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ),
-          ),
+            );
+          }).toList(),
         ],
       ),
     );
@@ -1200,12 +1450,12 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
         children: [
           Text(
             'Catatan Evaluasi',
-            style: AppTextStyles.label.copyWith(fontSize: 15),
+            style: plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textDark),
           ),
           const SizedBox(height: 8),
           Text(
             notes.isEmpty ? 'Tidak ada catatan evaluasi.' : '"$notes"',
-            style: AppTextStyles.body.copyWith(color: AppColors.textGray),
+            style: plusJakartaSans(fontSize: 14, color: AppColors.textGray),
           ),
         ],
       ),
@@ -1219,7 +1469,7 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
-        Text(title, style: AppTextStyles.label.copyWith(fontSize: 15)),
+        Text(title, style: plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textDark)),
         const SizedBox(height: 12),
         _buildHistoryPeriodFilter(),
         const SizedBox(height: 12),
@@ -1240,10 +1490,7 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
               label: Text(period),
               selected: isSelected,
               onSelected: (_) => setState(() => _historyPeriod = period),
-              labelStyle: AppTextStyles.caption.copyWith(
-                color: isSelected ? AppColors.primaryDark : AppColors.textGray,
-                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-              ),
+              labelStyle: plusJakartaSans(fontSize: 11, fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500, color: isSelected ? AppColors.primaryDark : AppColors.textGray),
               backgroundColor: Colors.white.withOpacity(0.7),
               selectedColor: AppColors.primaryLight.withOpacity(0.16),
               side: BorderSide(
@@ -1275,13 +1522,13 @@ class _KpiIndicatorDetailScreenState extends State<KpiIndicatorDetailScreen>
           const SizedBox(height: 10),
           Text(
             '$title belum tersedia',
-            style: AppTextStyles.label.copyWith(fontSize: 14),
+            style: plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textDark),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 5),
           Text(
             'Data riwayat ${title.toLowerCase()} untuk periode $_historyPeriod belum tersedia.',
-            style: AppTextStyles.body.copyWith(color: AppColors.textGray),
+            style: plusJakartaSans(fontSize: 14, color: AppColors.textGray),
             textAlign: TextAlign.center,
           ),
         ],

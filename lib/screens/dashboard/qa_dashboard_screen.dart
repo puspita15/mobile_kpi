@@ -2,11 +2,37 @@ import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:animate_do/animate_do.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/shared_widgets.dart';
 
 class QaDashboardScreen extends StatelessWidget {
   const QaDashboardScreen({super.key});
+
+  // Helper untuk font Plus Jakarta Sans khusus Dashboard
+  static TextStyle _plusJakartaSans({
+    double? fontSize,
+    FontWeight? fontWeight,
+    Color? color,
+    double? height,
+  }) {
+    return GoogleFonts.plusJakartaSans(
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      color: color,
+      height: height,
+    );
+  }
+
+  // Helper untuk mengubah AppTextStyles menjadi Plus Jakarta Sans
+  static TextStyle _dashboardTextStyle(TextStyle baseStyle) {
+    return GoogleFonts.plusJakartaSans(
+      fontSize: baseStyle.fontSize,
+      fontWeight: baseStyle.fontWeight,
+      color: baseStyle.color,
+      height: baseStyle.height,
+    );
+  }
 
   final List<Map<String, dynamic>> _bugs = const [
     {
@@ -125,7 +151,7 @@ class QaDashboardScreen extends StatelessWidget {
                                       color: AppColors.danger,
                                       title: '$openCount Open',
                                       radius: 50,
-                                      titleStyle: const TextStyle(
+                                      titleStyle: _plusJakartaSans(
                                         color: Colors.white,
                                         fontSize: 11,
                                         fontWeight: FontWeight.bold,
@@ -136,7 +162,7 @@ class QaDashboardScreen extends StatelessWidget {
                                       color: AppColors.primaryDark,
                                       title: '$wipCount WIP',
                                       radius: 50,
-                                      titleStyle: const TextStyle(
+                                      titleStyle: _plusJakartaSans(
                                         color: Colors.white,
                                         fontSize: 11,
                                         fontWeight: FontWeight.bold,
@@ -147,7 +173,7 @@ class QaDashboardScreen extends StatelessWidget {
                                       color: AppColors.success,
                                       title: '$fixedCount Fixed',
                                       radius: 50,
-                                      titleStyle: const TextStyle(
+                                      titleStyle: _plusJakartaSans(
                                         color: Colors.white,
                                         fontSize: 11,
                                         fontWeight: FontWeight.bold,
@@ -189,7 +215,11 @@ class QaDashboardScreen extends StatelessWidget {
                         const SizedBox(width: 8),
                         Text(
                           'Daftar Bug',
-                          style: AppTextStyles.label.copyWith(fontSize: 14),
+                          style: _plusJakartaSans(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.textDark,
+                          ),
                         ),
                       ],
                     ),
@@ -222,9 +252,11 @@ class QaDashboardScreen extends StatelessWidget {
                                   children: [
                                     Text(
                                       bug['title'] as String,
-                                      style: AppTextStyles.body.copyWith(
-                                        fontWeight: FontWeight.w600,
+                                      style: _plusJakartaSans(
                                         fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.textDark,
+                                        height: 1.35,
                                       ),
                                     ),
                                     const SizedBox(height: 4),
@@ -232,7 +264,10 @@ class QaDashboardScreen extends StatelessWidget {
                                       children: [
                                         Text(
                                           'Reporter: ${bug['reporter']}',
-                                          style: AppTextStyles.caption,
+                                          style: _plusJakartaSans(
+                                            fontSize: 11,
+                                            color: AppColors.textGray,
+                                          ),
                                         ),
                                         const Spacer(),
                                         Container(
@@ -250,7 +285,7 @@ class QaDashboardScreen extends StatelessWidget {
                                           ),
                                           child: Text(
                                             bug['status'] as String,
-                                            style: TextStyle(
+                                            style: _plusJakartaSans(
                                               color: _statusColor(
                                                 bug['status'] as String,
                                               ),
@@ -293,13 +328,16 @@ class QaDashboardScreen extends StatelessWidget {
           children: [
             Text(
               value,
-              style: TextStyle(
+              style: _plusJakartaSans(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
                 color: color,
               ),
             ),
-            Text(label, style: AppTextStyles.caption),
+            Text(label, style: _plusJakartaSans(
+              fontSize: 11,
+              color: AppColors.textGray,
+            )),
           ],
         ),
       ),
@@ -315,7 +353,10 @@ class QaDashboardScreen extends StatelessWidget {
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: 6),
-        Text(label, style: AppTextStyles.caption),
+        Text(label, style: _plusJakartaSans(
+          fontSize: 11,
+          color: AppColors.textGray,
+        )),
       ],
     );
   }

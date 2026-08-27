@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:animate_do/animate_do.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/shared_widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,11 +21,6 @@ class _SheetMenuItem {
 const _projectItems = [
   _SheetMenuItem(FontAwesomeIcons.listCheck, 'Daftar Proyek', '/project-list'),
   _SheetMenuItem(FontAwesomeIcons.tableCells, 'Kanban Saya', '/kanban'),
-  _SheetMenuItem(
-    FontAwesomeIcons.handshake,
-    'Request Double Job',
-    '/project-list',
-  ),
   _SheetMenuItem(
     FontAwesomeIcons.userCheck,
     'Approval Double Job (TL)',
@@ -63,6 +59,23 @@ class _HomeScreenState extends State<HomeScreen> {
   String _roleKaryawan = 'Karyawan';
   String _posisiKaryawan = 'Staff';
   String _fotoKaryawan = '';
+
+  // Helper untuk font Plus Jakarta Sans khusus Home
+  static TextStyle _plusJakartaSans({
+    double? fontSize,
+    FontWeight? fontWeight,
+    Color? color,
+    double? height,
+    double? letterSpacing,
+  }) {
+    return GoogleFonts.plusJakartaSans(
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      color: color,
+      height: height,
+      letterSpacing: letterSpacing,
+    );
+  }
 
   @override
   void initState() {
@@ -269,17 +282,29 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Halo,', style: AppTextStyles.headerSub),
+                Text('Halo,', style: _plusJakartaSans(
+                  fontSize: 13,
+                  color: const Color(0xFFFFFDE7),
+                  fontWeight: FontWeight.w400,
+                )),
                 const SizedBox(height: 2),
                 Text(
                   _namaKaryawan,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.subheading,
+                  style: _plusJakartaSans(
+                    fontSize: 19,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
                 ),
                 Text(
                   '$_posisiKaryawan | Div. IT',
-                  style: AppTextStyles.headerSub,
+                  style: _plusJakartaSans(
+                    fontSize: 13,
+                    color: const Color(0xFFFFFDE7),
+                    fontWeight: FontWeight.w400,
+                  ),
                 ),
               ],
             ),
@@ -320,7 +345,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   'KEHADIRAN HARI INI',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.caption.copyWith(
+                  style: _plusJakartaSans(
+                    fontSize: 11,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textGray,
                     letterSpacing: 0.5,
@@ -329,10 +355,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 4),
                 Text(
                   '$todayTime WIB',
-                  style: AppTextStyles.body.copyWith(
+                  style: _plusJakartaSans(
+                    fontSize: 19,
                     fontWeight: FontWeight.bold,
                     color: statusColor,
-                    fontSize: 19,
                   ),
                 ),
               ],
@@ -356,7 +382,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     todayStatus,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.caption.copyWith(
+                    style: _plusJakartaSans(
+                      fontSize: 11,
                       color: statusColor,
                       fontWeight: FontWeight.w700,
                     ),
@@ -370,7 +397,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.right,
-                  style: AppTextStyles.caption.copyWith(
+                  style: _plusJakartaSans(
+                    fontSize: 11,
                     color: AppColors.textGray,
                   ),
                 ),
@@ -416,7 +444,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         Text(
                           'KPI SAYA',
-                          style: AppTextStyles.caption.copyWith(
+                          style: _plusJakartaSans(
+                            fontSize: 11,
                             color: AppColors.primaryDark,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 1,
@@ -452,7 +481,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             Flexible(
                               child: Text(
                                 'Naik 3 poin dari periode sebelumnya',
-                                style: AppTextStyles.caption.copyWith(
+                                style: _plusJakartaSans(
+                                  fontSize: 11,
                                   color: AppColors.success,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -508,14 +538,16 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Text(
                 '85',
-                style: AppTextStyles.heading.copyWith(
+                style: _plusJakartaSans(
                   fontSize: 34,
+                  fontWeight: FontWeight.bold,
                   color: AppColors.success,
                 ),
               ),
               Text(
                 '/100',
-                style: AppTextStyles.caption.copyWith(
+                style: _plusJakartaSans(
+                  fontSize: 11,
                   color: AppColors.textGray,
                 ),
               ),
@@ -533,7 +565,10 @@ class _HomeScreenState extends State<HomeScreen> {
         Text(
           'Skor KPI bulan berjalan',
           textAlign: TextAlign.center,
-          style: AppTextStyles.caption.copyWith(color: AppColors.textGray),
+          style: _plusJakartaSans(
+            fontSize: 11,
+            color: AppColors.textGray,
+          ),
         ),
         const SizedBox(height: 7),
         Container(
@@ -553,7 +588,8 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(width: 5),
               Text(
                 'Sangat Baik',
-                style: AppTextStyles.caption.copyWith(
+                style: _plusJakartaSans(
+                  fontSize: 11,
                   color: AppColors.success,
                   fontWeight: FontWeight.w700,
                 ),
@@ -574,9 +610,11 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           Text(
             'HIGHLIGHT KPI',
-            style: AppTextStyles.caption.copyWith(
+            style: _plusJakartaSans(
+              fontSize: 11,
               fontWeight: FontWeight.w700,
               letterSpacing: 1,
+              color: AppColors.textGray,
             ),
           ),
           const SizedBox(height: 14),
@@ -622,7 +660,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 Expanded(
                   child: Text(
                     'PROJECT AKTIF',
-                    style: AppTextStyles.caption.copyWith(
+                    style: _plusJakartaSans(
+                      fontSize: 11,
                       color: AppColors.primaryDark,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 1,
@@ -640,7 +679,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   child: Text(
                     'Supporting KPI',
-                    style: AppTextStyles.caption.copyWith(
+                    style: _plusJakartaSans(
+                      fontSize: 11,
                       color: AppColors.primaryDark,
                       fontWeight: FontWeight.w600,
                     ),
@@ -690,8 +730,10 @@ class _HomeScreenState extends State<HomeScreen> {
                               project['name'] as String,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: AppTextStyles.body.copyWith(
+                              style: _plusJakartaSans(
+                                fontSize: 14,
                                 fontWeight: FontWeight.w600,
+                                color: AppColors.textDark,
                               ),
                             ),
                             const SizedBox(height: 8),
@@ -717,7 +759,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                 const SizedBox(width: 8),
                                 Text(
                                   '${((project['progress'] as double) * 100).round()}%',
-                                  style: AppTextStyles.body.copyWith(
+                                  style: _plusJakartaSans(
+                                    fontSize: 14,
                                     color: isPrimary
                                         ? AppColors.primaryDark
                                         : AppColors.info,
@@ -749,7 +792,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                     const SizedBox(width: 5),
                                     Text(
                                       status,
-                                      style: AppTextStyles.caption.copyWith(
+                                      style: _plusJakartaSans(
+                                        fontSize: 11,
                                         color: statusColor,
                                         fontWeight: FontWeight.w600,
                                       ),
@@ -822,7 +866,11 @@ class _HomeScreenState extends State<HomeScreen> {
               indicator['name'] as String,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w600),
+              style: _plusJakartaSans(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textDark,
+              ),
             ),
           ),
           const SizedBox(width: 10),
@@ -831,8 +879,9 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Text(
                 '$score',
-                style: AppTextStyles.heading.copyWith(
+                style: _plusJakartaSans(
                   fontSize: 20,
+                  fontWeight: FontWeight.bold,
                   color: color,
                 ),
               ),
@@ -845,7 +894,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 child: Text(
                   status,
-                  style: AppTextStyles.caption.copyWith(
+                  style: _plusJakartaSans(
+                    fontSize: 11,
                     color: color,
                     fontWeight: FontWeight.w700,
                   ),
@@ -934,7 +984,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       const SizedBox(height: 4),
                       Text(
                         item['label'] as String,
-                        style: AppTextStyles.caption.copyWith(
+                        style: _plusJakartaSans(
+                          fontSize: 11,
                           fontWeight: FontWeight.w600,
                           color: isActive
                               ? AppColors.primaryDark
@@ -988,13 +1039,18 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Text(
                       _namaKaryawan,
-                      style: AppTextStyles.body.copyWith(
+                      style: _plusJakartaSans(
+                        fontSize: 14,
                         fontWeight: FontWeight.bold,
+                        color: AppColors.textDark,
                       ),
                     ),
                     Text(
                       '$_posisiKaryawan - $_roleKaryawan',
-                      style: AppTextStyles.bodyGray,
+                      style: _plusJakartaSans(
+                        fontSize: 14,
+                        color: AppColors.textGray,
+                      ),
                     ),
                   ],
                 ),
@@ -1062,7 +1118,7 @@ class _BottomSheetContent extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(
               title,
-              style: AppTextStyles.body.copyWith(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
                 color: AppColors.textDark,
@@ -1093,7 +1149,11 @@ class _BottomSheetContent extends StatelessWidget {
               ),
               title: Text(
                 item.label,
-                style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w600),
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textDark,
+                ),
               ),
               trailing: const Icon(
                 Icons.chevron_right,

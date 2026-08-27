@@ -3,9 +3,27 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:animate_do/animate_do.dart';
 import 'package:http/http.dart' as http;
+import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/shared_widgets.dart';
 import '../../config/api_config.dart';
+
+// Helper function untuk Plus Jakarta Sans font
+TextStyle plusJakartaSans({
+  double? fontSize,
+  FontWeight? fontWeight,
+  Color? color,
+  double? height,
+  double? letterSpacing,
+}) {
+  return GoogleFonts.plusJakartaSans(
+    fontSize: fontSize,
+    fontWeight: fontWeight,
+    color: color,
+    height: height,
+    letterSpacing: letterSpacing,
+  );
+}
 
 class ProjectListScreen extends StatefulWidget {
   const ProjectListScreen({super.key});
@@ -103,20 +121,36 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
                     ? const Center(child: Text("Belum ada proyek yang dibuat."))
                     : RefreshIndicator(
                         onRefresh: _fetchProjects,
-                        child: ListView(
+                        child: ListView.builder(
                           padding: const EdgeInsets.fromLTRB(20, 20, 20, 30),
-                          children: _projects.asMap().entries.map((e) {
-                            final item = e.value;
+                          itemCount: _projects.length,
+                          itemBuilder: (context, index) {
+                            final item = _projects[index];
                             return FadeInUp(
-                              delay: Duration(milliseconds: e.key * 120),
+                              delay: Duration(milliseconds: index * 120),
                               duration: const Duration(milliseconds: 500),
                               child: Container(
                                 margin: const EdgeInsets.only(bottom: 16),
-                                padding: const EdgeInsets.all(18),
-                                decoration: AppDecorations.card,
+                                padding: const EdgeInsets.all(16),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(16),
+                                  border: Border.all(
+                                    color: AppColors.border,
+                                    width: 1,
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.04),
+                                      blurRadius: 8,
+                                      offset: const Offset(0, 2),
+                                    ),
+                                  ],
+                                ),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
+                                    // Header Row: Status indicator + Project name + Badge
                                     Row(
                                       children: [
                                         Container(
@@ -127,15 +161,20 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
                                             shape: BoxShape.circle,
                                           ),
                                         ),
-                                        const SizedBox(width: 8),
+                                        const SizedBox(width: 10),
                                         Expanded(
                                           child: Text(
                                             item['name'] as String,
-                                            style: AppTextStyles.body.copyWith(
-                                              fontWeight: FontWeight.bold,
+                                            style: plusJakartaSans(
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.w700,
+                                              color: AppColors.textDark,
                                             ),
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
                                           ),
                                         ),
+                                        const SizedBox(width: 8),
                                         StatusBadge(
                                           text: item['status'] as String,
                                           color:
@@ -147,58 +186,96 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
                                         ),
                                       ],
                                     ),
-                                    const SizedBox(height: 8),
+                                    const SizedBox(height: 12),
+                                    // Role / Tim member info
                                     Text(
                                       item['role'] as String,
-                                      style: AppTextStyles.bodyGray,
+                                      style: plusJakartaSans(
+                                        fontSize: 12,
+                                        color: AppColors.textGray,
+                                        fontWeight: FontWeight.w500,
+                                      ),
                                     ),
                                     const SizedBox(height: 12),
+                                    // Metode dan Deadline row
                                     Row(
                                       children: [
-                                        const FaIcon(
-                                          FontAwesomeIcons.rocket,
-                                          size: 12,
-                                          color: AppColors.textGray,
+                                        Expanded(
+                                          child: Row(
+                                            children: [
+                                              const FaIcon(
+                                                FontAwesomeIcons.rocket,
+                                                size: 12,
+                                                color: AppColors.textGray,
+                                              ),
+                                              const SizedBox(width: 6),
+                                              Flexible(
+                                                child: Text(
+                                                  item['sprint'] as String,
+                                                  style: plusJakartaSans(
+                                                    fontSize: 11,
+                                                    color: AppColors.textGray,
+                                                    fontWeight: FontWeight.w500,
+                                                  ),
+                                                  overflow: TextOverflow.ellipsis,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
                                         ),
-                                        const SizedBox(width: 6),
-                                        Text(
-                                          item['sprint'] as String,
-                                          style: AppTextStyles.caption,
-                                        ),
-                                        const SizedBox(width: 16),
-                                        const FaIcon(
-                                          FontAwesomeIcons.calendar,
-                                          size: 12,
-                                          color: AppColors.textGray,
-                                        ),
-                                        const SizedBox(width: 6),
-                                        Text(
-                                          item['deadline'] as String,
-                                          style: AppTextStyles.caption,
+                                        const SizedBox(width: 12),
+                                        Expanded(
+                                          child: Row(
+                                            children: [
+                                              const FaIcon(
+                                                FontAwesomeIcons.calendar,
+                                                size: 12,
+                                                color: AppColors.textGray,
+                                              ),
+                                              const SizedBox(width: 6),
+                                              Flexible(
+                                                child: Text(
+                                                  item['deadline'] as String,
+                                                  style: plusJakartaSans(
+                                                    fontSize: 11,
+                                                    color: AppColors.textGray,
+                                                    fontWeight: FontWeight.w500,
+                                                  ),
+                                                  overflow: TextOverflow.ellipsis,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
                                         ),
                                       ],
                                     ),
-                                    const SizedBox(height: 10),
+                                    const SizedBox(height: 14),
+                                    // Progress section
                                     Row(
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
                                           'Progress',
-                                          style: AppTextStyles.caption,
+                                          style: plusJakartaSans(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w600,
+                                            color: AppColors.textDark,
+                                          ),
                                         ),
                                         Text(
                                           '${((item['progress'] as double) * 100).toInt()}%',
-                                          style: AppTextStyles.caption.copyWith(
-                                            fontWeight: FontWeight.bold,
+                                          style: plusJakartaSans(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
                                             color: item['color'] as Color,
                                           ),
                                         ),
                                       ],
                                     ),
-                                    const SizedBox(height: 6),
+                                    const SizedBox(height: 8),
                                     ClipRRect(
-                                      borderRadius: BorderRadius.circular(4),
+                                      borderRadius: BorderRadius.circular(6),
                                       child: LinearProgressIndicator(
                                         value: item['progress'] as double,
                                         minHeight: 8,
@@ -208,41 +285,32 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
                                         ),
                                       ),
                                     ),
-                                    const SizedBox(height: 14),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: GradientButton(
-                                            text: 'Kanban',
-                                            onPressed: () =>
-                                                Navigator.pushNamed(
-                                                  context,
-                                                  '/kanban',
-                                                ),
-                                            height: 40,
+                                    const SizedBox(height: 16),
+                                    // Responsive button pair
+                                    ResponsiveButtonPair(
+                                      leftButtonText: 'Kanban',
+                                      onLeftPressed: () =>
+                                          Navigator.pushNamed(
+                                            context,
+                                            '/kanban',
                                           ),
-                                        ),
-                                        const SizedBox(width: 10),
-                                        Expanded(
-                                          child: OutlineButton(
-                                            text: 'Submit Progress',
-                                            onPressed: () =>
-                                                Navigator.pushNamed(
-                                                  context,
-                                                  '/submit-progress',
-                                                ),
+                                      rightButtonText: 'Submit Progress',
+                                      onRightPressed: () =>
+                                          Navigator.pushNamed(
+                                            context,
+                                            '/submit-progress',
                                           ),
-                                        ),
-                                      ],
+                                      height: 42,
+                                      spacing: 10,
                                     ),
                                   ],
                                 ),
                               ),
                             );
-                          }).toList(),
+                          },
                         ),
                       ),
-              ),
+                ),
             ],
           ),
         ),

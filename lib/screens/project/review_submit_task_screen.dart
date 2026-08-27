@@ -51,19 +51,19 @@ class _ReviewSubmitTaskScreenState extends State<ReviewSubmitTaskScreen> {
     final prefs = await SharedPreferences.getInstance();
     final stored = prefs.getString('qa_review_history');
     if (!mounted || stored == null) return;
-    final decoded = jsonDecode(stored) as List<dynamic>;
-    setState(() {
-      _reviewHistory.addAll(
-        decoded.map((item) => Map<String, String>.from(item as Map)),
-      );
-      final reviewedTitles = _reviewHistory.map((review) => review['title']);
-      _tasks.removeWhere((task) => reviewedTitles.contains(task['title']));
-    });
-  }
-
-  Future<void> _persistReviewHistory() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('qa_review_history', jsonEncode(_reviewHistory));
+    
+    try {
+      final decoded = jsonDecode(stored) as List<dynamic>;
+      setState(() {
+        _reviewHistory.addAll(
+          decoded.map((item) => Map<String, String>.from(item as Map)),
+        );
+        final reviewedTitles = _reviewHistory.map((review) => review['title']);
+        _tasks.removeWhere((task) => reviewedTitles.contains(task['title']));
+      });
+    } catch (e) {
+      print('Error loading review history: $e');
+    }
   }
 
   @override
@@ -246,21 +246,11 @@ class _ReviewSubmitTaskScreenState extends State<ReviewSubmitTaskScreen> {
       MaterialPageRoute(builder: (_) => ReviewTaskScreen(task: task)),
     );
     if (!mounted || result == null) return;
-    final prefs = await SharedPreferences.getInstance();
-    final reviewer = prefs.getString('nama_karyawan') ?? 'QA';
-    final reviewedAt = DateTime.now();
+    
+    // Hapus task dari daftar "Menunggu Review"
     setState(() {
       _tasks.remove(task);
-      _reviewHistory.insert(0, {
-        ...task,
-        'status': result,
-        'date':
-            '${reviewedAt.day.toString().padLeft(2, '0')}/${reviewedAt.month.toString().padLeft(2, '0')}/${reviewedAt.year}',
-        'reviewer': reviewer,
-        'notes': ReviewTaskScreen.lastReviewNote,
-      });
     });
-    await _persistReviewHistory();
   }
 }
 
@@ -283,26 +273,128 @@ class _ReviewTaskScreenState extends State<ReviewTaskScreen> {
     super.dispose();
   }
 
-  void _saveReview(String status) {
-    if (status == 'Perlu Perbaikan' && _notesCtrl.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Catatan wajib diisi saat task ditolak.'),
-          backgroundColor: AppColors.danger,
+  Future<void> _showAcceptConfirmation() async {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        title: const Text('Konfirmasi Terima Task'),
+        content: const Text(
+          'Apakah Anda yakin ingin menerima task ini? Status akan berubah menjadi Done.',
         ),
-      );
-      return;
-    }
-    ReviewTaskScreen.lastReviewNote = _notesCtrl.text.trim();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Review disimpan: $status'),
-        backgroundColor: AppColors.success,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              _saveReview('Diterima QA');
+            },
+            child: const Text('Terima'),
+          ),
+        ],
       ),
     );
-    Future.delayed(const Duration(milliseconds: 700), () {
-      if (mounted) Navigator.pop(context, status);
-    });
+  }
+
+  Future<void> _showRejectDialog() async {
+    final rejectCtrl = TextEditingController();
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        title: const Text('Tolak Task'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Alasan penolakan'),
+            const SizedBox(height: 12),
+            TextField(
+              controller: rejectCtrl,
+              maxLines: 3,
+              decoration: InputDecoration(
+                hintText: 'Jelaskan bagian yang perlu diperbaiki...',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () {
+              if (rejectCtrl.text.trim().isEmpty) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Alasan penolakan wajib diisi.'),
+                    backgroundColor: AppColors.danger,
+                  ),
+                );
+                return;
+              }
+              ReviewTaskScreen.lastReviewNote = rejectCtrl.text.trim();
+              Navigator.pop(context);
+              _saveReview('Perlu Perbaikan');
+            },
+            child: const Text('Tolak Task'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _saveReview(String status) async {
+    final prefs = await SharedPreferences.getInstance();
+    final reviewer = prefs.getString('nama_karyawan') ?? 'QA';
+    final reviewedAt = DateTime.now();
+    final formattedDate =
+        '${reviewedAt.day.toString().padLeft(2, '0')}/${reviewedAt.month.toString().padLeft(2, '0')}/${reviewedAt.year}';
+
+    // Simpan ke SharedPreferences
+    List<dynamic> reviewHistory =
+        jsonDecode(prefs.getString('qa_review_history') ?? '[]');
+
+    final newReview = {
+      'title': widget.task['title'],
+      'reference': widget.task['reference'],
+      'type': widget.task['type'],
+      'priority': widget.task['priority'],
+      'revision': widget.task['revision'],
+      'assignee': widget.task['assignee'],
+      'project': widget.task['project'],
+      'description': widget.task['description'],
+      'status': status,
+      'date': formattedDate,
+      'reviewer': reviewer,
+      'notes': ReviewTaskScreen.lastReviewNote,
+    };
+
+    reviewHistory.insert(0, newReview);
+    await prefs.setString('qa_review_history', jsonEncode(reviewHistory));
+
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Review disimpan: $status'),
+          backgroundColor: AppColors.success,
+        ),
+      );
+      Future.delayed(const Duration(milliseconds: 700), () {
+        if (mounted) Navigator.pop(context, status);
+      });
+    }
   }
 
   @override
@@ -382,12 +474,12 @@ class _ReviewTaskScreenState extends State<ReviewTaskScreen> {
                     const SizedBox(height: 24),
                     GradientButton(
                       text: 'Terima Task',
-                      onPressed: () => _saveReview('Diterima QA'),
+                      onPressed: _showAcceptConfirmation,
                     ),
                     const SizedBox(height: 12),
                     OutlineButton(
                       text: 'Tolak Task',
-                      onPressed: () => _saveReview('Perlu Perbaikan'),
+                      onPressed: _showRejectDialog,
                     ),
                   ],
                 ),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../theme/app_theme.dart';
 
 // ==================== GRADIENT BUTTON ====================
@@ -318,6 +320,118 @@ class CbnDropdownField<T> extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
       ],
+    );
+  }
+}
+
+// ==================== RESPONSIVE BUTTON PAIR ====================
+// Widget untuk menampilkan dua button dalam satu baris dengan responsiveness
+class ResponsiveButtonPair extends StatelessWidget {
+  final String leftButtonText;
+  final VoidCallback? onLeftPressed;
+  final String rightButtonText;
+  final VoidCallback? onRightPressed;
+  final double spacing;
+  final double height;
+
+  const ResponsiveButtonPair({
+    super.key,
+    required this.leftButtonText,
+    this.onLeftPressed,
+    required this.rightButtonText,
+    this.onRightPressed,
+    this.spacing = 10,
+    this.height = 44,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: height,
+      child: Row(
+        children: [
+          // Left Button (Filled - Kanban)
+          Expanded(
+            child: GestureDetector(
+              onTap: onLeftPressed,
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: AppGradients.primary,
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.primaryDark.withOpacity(0.2),
+                      blurRadius: 8,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: Center(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const FaIcon(
+                        FontAwesomeIcons.listCheck,
+                        size: 14,
+                        color: Colors.white,
+                      ),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          leftButtonText,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyles.button.copyWith(fontSize: 14),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          SizedBox(width: spacing),
+          // Right Button (Outlined - Submit Progress)
+          Expanded(
+            child: GestureDetector(
+              onTap: onRightPressed,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.transparent,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: AppColors.primaryDark,
+                    width: 1.5,
+                  ),
+                ),
+                child: Center(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const FaIcon(
+                        FontAwesomeIcons.check,
+                        size: 14,
+                        color: AppColors.primaryDark,
+                      ),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          rightButtonText,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyles.button.copyWith(
+                            fontSize: 14,
+                            color: AppColors.primaryDark,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
